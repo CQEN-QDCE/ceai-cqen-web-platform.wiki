@@ -6,15 +6,15 @@
 - https://jekyllrb.com/docs/installation/
 
 ### Création d'un site Jekyll sur localhost
-1. À partir d'une ligne de commande, création des fichiers de base du site : ``jekyll new myblog``
-2. Une fois les fichiers créés, ``cd new myblog``
+1. À partir d'une ligne de commande, générer les fichiers de base du site avec la commande: ``jekyll new myblog``,cette étape peut prendre quelques moments.
+2. Une fois les fichiers créés, ``cd myblog``
 3. On build le site avec le bundler ``bundle exec jekyll server``
 4. Naviguer à http://localhost:4000/
 
 ### Hosting sur github pages
-1. À la racine du site, créer le dossier `.github/workflows`
-2. Créer le fichier `gh-pages.yml`
-3. Copiez ces lignes dans le fichier créé:   
+1. À la racine du site, créer le dossier `mkdir .github/workflows`
+2. Créer le fichier `gh-pages.yml` dans le dossier workflows créé.
+3. Copiez ces lignes dans le fichier yml:   
  
     ```yaml
     name: Build and deploy Jekyll site to GitHub Pages
@@ -44,4 +44,4 @@ pour accéder à l'API github. Il faudra donc créer un personnal access token a
 8. Cliquez sur **New Repository Secret**
 9. Donnez lui le nom **BUILD_TOKEN** et la valeur du token généré précédemment.
 10. Vous pouvez maintenant push le site hosté sur localhost sur la branche master du dépôt github
-11
+11. 
