@@ -1,0 +1,47 @@
+### Prérequis
+- [Ruby v**2.40** et +](https://www.ruby-lang.org/en/downloads/)
+- [RubyGems](https://rubygems.org/pages/download)
+
+### Installation de Jekyll:
+- https://jekyllrb.com/docs/installation/
+
+### Création d'un site Jekyll sur localhost
+1. À partir d'une ligne de commande, création des fichiers de base du site : ``jekyll new myblog``
+2. Une fois les fichiers créés, ``cd new myblog``
+3. On build le site avec le bundler ``bundle exec jekyll server``
+4. Naviguer à http://localhost:4000/
+
+### Hosting sur github pages
+1. À la racine du site, créer le dossier `.github/workflows`
+2. Créer le fichier `gh-pages.yml`
+3. Copiez ces lignes dans le fichier créé:   
+ 
+    ```yaml
+    name: Build and deploy Jekyll site to GitHub Pages
+    
+    on:
+      push:
+        branches:
+          - master
+    
+    jobs:
+      github-pages:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v2
+          - uses: helaili/jekyll-action@v2
+            with:
+              token: ${{ secrets.BUILD_TOKEN }}
+    ```
+    Ce fichier de config permet de build le site Jekyll à chaque push sur la branche master, mais pour se faire, il faut les authorisations nécessaires 
+pour accéder à l'API github. Il faudra donc créer un personnal access token authorisant le push et le build du workflow.
+4. Sur votre compte github, allez dans vos **Settings > Developer settings > Personal Access Tokens** et cliquez sur le bouton **"Generate new token"**. Entrez votre mot de passe et cochez la case **workflow**, assurez vous que la section **repo** soit aussi cochée, donez lui un nom et puis générez le token.
+5. Sauvegardez le token généré sur votre machine locale 
+   
+   - **ATTENTION**: ne rechargez pas la page avant d'avoir fais cette étape, vous n'aurez plus accès au token et devrez en recréer un nouveau
+6. Une fois que le token a été sauvegardé, créez un repository github public (important) et vide.
+7. Allez dans les **Settings** du dépôt git, puis **Secrets**
+8. Cliquez sur **New Repository Secret**
+9. Donnez lui le nom **BUILD_TOKEN** et la valeur du token généré précédemment.
+10. Vous pouvez maintenant push le site hosté sur localhost sur la branche master du dépôt github
+11
