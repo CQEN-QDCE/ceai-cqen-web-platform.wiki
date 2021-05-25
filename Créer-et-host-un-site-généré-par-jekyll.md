@@ -12,7 +12,7 @@
 4. Naviguer à http://localhost:4000/
 
 ### Hosting sur github pages
-1. À la racine du site, créer le dossier `mkdir .github/workflows`
+1. À la racine du site, créer le dossier `mkdir ".github/workflows"`
 2. Créer le fichier `gh-pages.yml` dans le dossier workflows créé.
 3. Copiez ces lignes dans le fichier yml:   
  
