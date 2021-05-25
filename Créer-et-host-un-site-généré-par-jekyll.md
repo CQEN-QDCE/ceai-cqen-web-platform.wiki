@@ -35,11 +35,11 @@
     ```
     Ce fichier de config permet de build le site Jekyll à chaque push sur la branche master, mais pour se faire, il faut les authorisations nécessaires 
 pour accéder à l'API github. Il faudra donc créer un personnal access token authorisant le push et le build du workflow.
-4. Sur votre compte github, allez dans vos **Settings > Developer settings > Personal Access Tokens** et cliquez sur le bouton **"Generate new token"**. Entrez votre mot de passe et cochez la case **workflow**, assurez vous que la section **repo** soit aussi cochée, donez lui un nom et puis générez le token.
+4. Sur votre compte github, allez dans vos paramètres de compte à **Settings > Developer settings > Personal Access Tokens** et cliquez sur le bouton **"Generate new token"**. Entrez votre mot de passe et cochez la case **workflow**, assurez vous que la section **repo** soit aussi cochée, donnez lui un nom, puis générez le token.
 5. Sauvegardez le token généré sur votre machine locale 
    
-   - **ATTENTION**: ne rechargez pas la page avant d'avoir fais cette étape, vous n'aurez plus accès au token et devrez en recréer un nouveau
-6. Une fois que le token a été sauvegardé, créez un repository github public (important) et vide.
+   - **ATTENTION**: ne rechargez pas la page avant d'avoir fait cette étape, vous n'aurez plus accès au token et devrez en recréer un nouveau
+6. Une fois que le token a été sauvegardé, créez un repository github publique (important) et vide.
 7. Allez dans les **Settings** du dépôt git, puis **Secrets**
 8. Cliquez sur **New Repository Secret**
 9. Donnez lui le nom **BUILD_TOKEN** et la valeur du token généré précédemment.
