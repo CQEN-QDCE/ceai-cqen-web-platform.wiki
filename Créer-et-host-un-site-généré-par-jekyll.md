@@ -2,13 +2,13 @@
 - [Ruby v**2.40** et +](https://www.ruby-lang.org/en/downloads/)
 - [RubyGems](https://rubygems.org/pages/download)
 
-### Installation de Jekyll:
+### Installation de Jekyll et Bundler:
 - https://jekyllrb.com/docs/installation/
 
 ### Création d'un site Jekyll sur localhost
 1. À partir d'une ligne de commande dans un dossier de votre choix, générer les fichiers de base du site avec la commande: ``jekyll new myblog``, cette étape peut prendre quelques moments.
 2. Une fois les fichiers créés, ``cd myblog``
-3. On build le site avec le bundler ``bundle exec jekyll server``
+3. On build le site avec bundler ``bundle exec jekyll server``
 4. Naviguer à http://localhost:4000/
 
 ### Hosting sur github pages
